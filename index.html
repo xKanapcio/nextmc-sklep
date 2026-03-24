@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklep NEXTMC.EU</title>
+    <style>
+        :root {
+            /* Kolory wyciągnięte z Twojego tła */
+            --bg-top: #1a1826; 
+            --bg-bottom: #09090b; 
+            --card-bg: rgba(30, 30, 30, 0.9);
+            --accent: #5865F2; /* Kolor Discorda jako motyw przewodni */
+            --text: #ffffff;
+            --next-purple: #a333ff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* PRZYCISK DISCORD */
+        .discord-corner {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .discord-btn {
+            display: inline-block;
+            background-color: #5865F2;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* NAGŁÓWEK */
+        header {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--next-purple);
+            text-shadow: 0 0 20px rgba(163, 51, 255, 0.5);
+        }
+
+        /* WYBÓR TRYBU */
+        .modes-container {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .mode-card {
+            background: var(--card-bg);
+            border: 2px solid #333;
+            padding: 30px 60px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .mode-card:hover {
+            border-color: var(--next-purple);
+            transform: scale(1.05);
+        }
+
+        .mode-card.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        /* SKLEP (UKRYTY NA START) */
+        .shop-section {
+            display: none;
+            width: 90%;
+            max-width: 1000px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: #252525;
+            border: 2px solid #444;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            border-color: var(--next-purple);
+            background: var(--next-purple);
+        }
+
+        /* PRODUKTY */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-item {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .product-item:hover {
+            border-color: var(--next-purple);
+        }
+
+        .price {
+            display: block;
+            font-size: 1.5rem;
+            color: #4caf50;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            background: var(--next-purple);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* FORMULARZ ZAKUPU */
+        .checkout-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .checkout-box {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            border: 2px solid var(--next-purple);
+        }
+
+        .checkout-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            background: #121212;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .pay-final-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            margin-top: 15px;
+            background: none;
+            color: #ff4444;
+            border: none;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="discord-corner">
+        <a href="https://dc.nextmc.eu" target="_blank" class="discord-btn">Discord</a>
+    </div>
+
+    <header>
+        <h1>NEXTMC.EU</h1>
+        <p>Najlepszy serwer PvP w Polsce</p>
+    </header>
+
+    <div class="modes-container" id="modes-menu">
+        <div class="mode-card" onclick="openShop('boxpvp')">BOX PVP</div>
+        <div class="mode-card disabled" onclick="alert('Tryb KitPVP dostępny wkrótce!')">
+            KIT PVP
+            <div style="font-size: 0.7rem; color: #ff4444;">WKRÓTCE</div>
+        </div>
+    </div>
+
+    <div id="shop" class="shop-section">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('klucze')">KLUCZE</button>
+            <button class="tab-btn" onclick="showTab('rangi')">RANGI</button>
+        </div>
+
+        <div id="klucze" class="tab-content">
+            <div class="products-grid">
+                <div class="product-item">
+                    <h3>Klucz NEXT</h3>
+                    <span class="price">15.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Klucz NEXT', '15.99')">KUPUJĘ</button>
+                </div>
+                <div class="product-item">
+                    <h3>Klucz Legendarny</h3>
+                    <span class="price">10.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Klucz Legendarny', '10.99')">KUPUJĘ</button>
+                </div>
+                <div class="product-item">
+                    <h3>Klucz Epicki</h3>
+                    <span class="price">7.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Klucz Epicki', '7.99')">KUPUJĘ</button>
+                </div>
+                <div class="product-item">
+                    <h3>Klucz Rzadki</h3>
+                    <span class="price">4.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Klucz Rzadki', '4.99')">KUPUJĘ</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="rangi" class="tab-content" style="display:none;">
+            <div class="products-grid">
+                <div class="product-item">
+                    <h3>Ranga NEXT</h3>
+                    <span class="price">30.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Ranga NEXT', '30.99')">KUPUJĘ</button>
+                </div>
+                <div class="product-item">
+                    <h3>Ranga ELITA</h3>
+                    <span class="price">20.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Ranga ELITA', '20.99')">KUPUJĘ</button>
+                </div>
+                <div class="product-item">
+                    <h3>Ranga SVIP</h3>
+                    <span class="price">10.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Ranga SVIP', '10.99')">KUPUJĘ</button>
+                </div>
+                <div class="product-item">
+                    <h3>Ranga VIP</h3>
+                    <span class="price">5.99 PLN</span>
+                    <button class="buy-btn" onclick="openCheckout('Ranga VIP', '5.99')">KUPUJĘ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout" class="checkout-overlay">
+        <div class="checkout-box">
+            <h2 id="modal-title">Produkt</h2>
+            <p>Cena: <span id="modal-price">0.00</span> PLN</p>
+            <form action="TWOJA_BRAMKA_PLATNOSCI_URL" method="POST">
+                <input type="text" name="nickname" placeholder="Wpisz swój nick..." required>
+                <input type="hidden" id="hidden-name" name="item_name">
+                <input type="hidden" id="hidden-price" name="amount">
+                
+                <button type="submit" class="pay-final-btn">PRZEJDŹ DO PŁATNOŚCI</button>
+            </form>
+            <button class="cancel-btn" onclick="closeCheckout()">Anuluj</button>
+        </div>
+    </div>
+
+    <script>
+        function openShop(mode) {
+            document.getElementById('modes-menu').style.display = 'none';
+            document.getElementById('shop').style.display = 'block';
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        function openCheckout(name, price) {
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal-price').innerText = price;
+            document.getElementById('hidden-name').value = name;
+            document.getElementById('hidden-price').value = price;
+            document.getElementById('checkout').style.display = 'flex';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
